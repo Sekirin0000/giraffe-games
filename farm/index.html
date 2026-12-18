@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ジラフ農園 ｜ ボードゲームカフェ ジラフ</title>
+<link rel="stylesheet" href="style.css">
+<header><div><a href="../">ボードゲームカフェ ジラフ</a><h1>ジラフ農園</h1></div><button onclick="guide.showModal()">？ 遊び方</button><button onclick="setup.showModal()">新しい対局</button></header>
+<main id="app"></main>
+<dialog id="setup"><h2>新しい対局</h2>
+<p>開始すると、今の対局の保存データを上書きします。</p>
+<label>人間の人数 <select id="humans"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+<label>CPUの人数 <select id="bots"><option>0</option><option selected>1</option><option>2</option><option>3</option></select></label>
+<p>合計４人まで。同じ端末で交代して遊べます。１人でCPUなしなら目標は60点。</p>
+<button onclick="setup.close()">戻る</button> <button class="primary" onclick="begin()">対局を開始</button></dialog>
+<dialog id="guide"><h2>農園主の手引き</h2>
+<p>全８ラウンドで、一番得点の高い農園を作ろう。まずは「麦畑」を選び、空き地を押してみよう。</p>
+<h3>１人ずつ順番に仕事を選ぶ</h3>
+<p>家族１人につき毎ラウンド１回行動。使われた仕事は次のラウンドまで選べません。日雇いだけは何度でも選べます。先手は毎回ひとつ隣の農園へ。家族は最大３人で、増えた人は次のラウンドから働きます。</p>
+<h3>偶数ラウンドの最後に収穫</h3>
+<p>麦畑１つで食料２、果樹園は１。池に上下左右で接する畑・果樹園はそれぞれ食料＋１。池の効果は重複しません。羊が２頭以上いれば、空きがある限り１頭増えます。牧場１つに３頭まで。</p>
+<p>収穫後、家族１人につき食料２を消費。不足１につき３点を失います。新しい家族も食べます。木材・石材は建設に使い、畑の種まきは自動です。</p>
+<h3>得点の数え方</h3>
+<p>麦畑２点、果樹園４点、牧場２点、池１点。池に接する畑・果樹園は各＋１点。羊１頭２点、家族１人３点、カード１枚２点。残った食料・木材・石材の合計３個ごとに１点。出荷点とカードの効果も加算します。同点は同順位。</p>
+<p>ゲームはこのブラウザに自動保存されます。</p>
+<button class="primary" onclick="guide.close()">農園に戻る</button></dialog>
+<script src="farm.js"></script>
+</html>
