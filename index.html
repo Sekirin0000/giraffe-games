@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>キリンのおやつ合戦｜ボードゲームカフェ ジラフ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf5e6;color:#244937;font: bold 15px/1.6 "Yu Gothic",sans-serif;text-align:center}
+main{width:min(94vw,470px);margin:auto;padding:20px 0}
+header{font-size:12px;letter-spacing:.15em}
+h1{font-size:clamp(25px,7vw,36px);letter-spacing:.04em;margin:6px 0 14px;font-weight:900}
+button{color:inherit;font:inherit;border:0;cursor:pointer;border-radius:12px;touch-action:manipulation;background:transparent}
+nav{display:flex;padding:4px;border-radius:16px;background:#e9e6d4}
+nav button{flex:1;padding:6px}
+[aria-pressed=true],#again{background:#254e3b;color:white}
+section{display:flex;gap:12px;margin:14px 0 8px}
+section div{display:flex;align-items:center;flex:1;gap:5px;background:#fffdf6;border:2px solid transparent;padding:5px 9px;border-radius:16px;font-size:13px}
+section svg{width:32px}
+strong{margin-left:auto;font-size:24px}
+.active{border-color:#326546}
+#board{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;background:#284f3e;padding:10px;border-radius:22px;box-shadow:0 5px #163728;margin:10px 0 16px}
+#board button{aspect-ratio:1;background:#f7edcf;display:grid;place-items:center;padding:0;position:relative;box-shadow:inset 0 -3px #0001}
+#board .gone{background:#365c48;box-shadow:none;color:#739078}
+#board .move{background:#cbee9b;outline:2px solid #fff9cd;outline-offset:-4px}
+#board .move:hover{background:#fff99e}
+#board .piece{background:#ffda78}
+#board .blue{background:#9cdded}
+svg{width:90%;display:block}
+small{position:absolute;right:9%;bottom:2%;font-size:14px}
+#status{display:block;min-height:24px}
+footer{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+footer button{padding:8px}
+dialog{width:min(90vw,390px);border:0;border-radius:22px;background:#fffaf0;color:inherit}
+dialog::backdrop{background:#122f28aa}
+dialog p{text-align:left;font-weight:500}
+dialog button{background:#ffda78;padding:8px 28px}
+@media(max-height:760px){main{padding:6px 0;width:min(94vw,52vh + 30px)}h1{margin:2px 0;font-size:24px}section{margin:6px 0}}
+</style>
+<main>
+<header>ボードゲームカフェ ジラフ</header>
+<h1>キリンのおやつ合戦</h1>
+<nav><button id="solo">ひとりで遊ぶ</button><button id="duo">ふたりで遊ぶ</button></nav>
+<section><div id="left"></div><div id="right"></div></section>
+<output id="status" aria-live="polite"></output>
+<div id="board"></div>
+<footer><button id="help">？ 遊び方</button><span>葉っぱの枚数＝得点</span><button id="again">最初から</button></footer>
+<dialog id="rules"><h2>遊び方</h2>
+<p>交互にキリンを動かして、葉っぱをたくさん食べよう。黄キリンが先手です。</p>
+<p>① 黄緑のマスを選んで、上下左右に１〜２マス移動。到着したマスの数字が得点になります。</p>
+<p>② 出発したマスは通れなくなります。相手や通れないマスは飛び越せません。途中の葉っぱは残ります。</p>
+<p>③ 動けないときは自動でパス。両方が動けなくなったら、得点の高い方が勝ち！ 同点なら引き分けです。</p>
+<form method="dialog"><button>もどる</button></form></dialog>
+</main>
+<script src="game.js"></script>
+</html>
